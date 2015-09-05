@@ -14,6 +14,7 @@ ALTER TABLE `nv4_vi_download_categories` ADD `viewcat` VARCHAR( 100 ) NOT NULL D
 2, Copy **themes/default/modules/download/viewcat_list.tpl** và **themes/default/modules/download/viewcat_main.tpl** vào giao diện của bạn, với đường dẫn tương ứng.
 
 3, Mở **themes/ten-theme/modules/download/viewfile.tpl**
+
 Tìm
 ```
 	<!-- BEGIN: introtext -->
