@@ -9,11 +9,11 @@ ALTER TABLE `nv4_vi_download_categories` ADD `viewcat` VARCHAR( 100 ) NOT NULL D
 
 ## 3. Thay đổi giao diện
 
-1. Xóa **themes/ten-theme/modules/download/main_page.tpl**
+1, Xóa **themes/ten-theme/modules/download/main_page.tpl**
 
-2. Copy **themes/default/modules/download/viewcat_list.tpl** và **themes/default/modules/download/viewcat_main.tpl** vào giao diện của bạn, với đường dẫn tương ứng.
+2, Copy **themes/default/modules/download/viewcat_list.tpl** và **themes/default/modules/download/viewcat_main.tpl** vào giao diện của bạn, với đường dẫn tương ứng.
 
-3. Mở **themes/ten-theme/modules/download/viewfile.tpl**
+3, Mở **themes/ten-theme/modules/download/viewfile.tpl**
 Tìm
 ```
 	<!-- BEGIN: introtext -->
@@ -105,7 +105,7 @@ Thay bằng
 	</script>
 ```
 
-4. Mở themes/ten-theme/modules/download/viewcat_page.tpl
+4, Mở **themes/ten-theme/modules/download/viewcat_page.tpl**
 
 Tìm
 ```
@@ -158,7 +158,7 @@ Thay bằng
 	<!-- END: viewcat_list -->
 ```
 
-5. Mở **themes/ten-theme/css/download.css**
+5, Mở **themes/ten-theme/css/download.css**
 
 Tìm
 ```
@@ -203,7 +203,7 @@ Thêm cuối file
 }
 ```
 
-6. Mở **themes/ten-theme/js/download.js**
+6, Mở **themes/ten-theme/js/download.js**
 
 Tìm và xóa
 ```
@@ -243,7 +243,7 @@ $(document).ready(function() {
 });
 ```
 
-7. Nếu tồn tại **themes/ten-theme/modules/download/theme.php**
+7, Nếu tồn tại **themes/ten-theme/modules/download/theme.php**
 
 Tìm
 ```
@@ -263,51 +263,6 @@ Tìm
 Thay bằng
 ```
 	$xtpl = new XTemplate( $viewcat . '.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file . '/' );
-```
-
-Thêm vào cuối file
-```
-/**
- * theme_viewcat_list()
- *
- * @param mixed $array_files
- * @param mixed $page
- * @param mixed $cat_data
- * @return
- */
-function theme_viewcat_list( $array_files, $page = '', $cat_data = array() )
-{
-	global $global_config, $lang_module, $lang_global, $module_info, $module_name, $module_file, $my_head, $download_config;
-
-	$xtpl = new XTemplate( 'viewcat_list.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file . '/' );
-	$xtpl->assign( 'LANG', $lang_module );
-	$xtpl->assign( 'GLANG', $lang_global );
-	$xtpl->assign( 'CAT', $cat_data );
-
-	if( !empty( $array_files ) )
-	{
-		foreach( $array_files as $file )
-		{
-			$file['title0'] = nv_clean60( $file['title'], 30 );
-			$xtpl->assign( 'FILE', $file );
-			$xtpl->parse( 'main.loop' );
-		}
-	}
-
-	if( !empty( $cat_data ) )
-	{
-		$xtpl->parse( 'main.cat_data' );
-	}
-
-	if( !empty( $page ) )
-	{
-		$xtpl->assign( 'PAGE', $page );
-		$xtpl->parse( 'main.page' );
-	}
-
-	$xtpl->parse( 'main' );
-	return $xtpl->text( 'main' );
-}
 ```
 
 Tìm
@@ -330,7 +285,7 @@ Thay bằng
 	global $global_config, $lang_module, $lang_global, $module_info, $module_name, $module_file, $download_config, $list_cats;
 ```
 
-8. Trong hàm **theme_viewcat_catmain**, tìm
+Trong hàm **theme_viewcat_catmain**, tìm
 ```
 	#view cat
 	if( ! empty( $subs ) )
@@ -392,4 +347,49 @@ Thay bằng
 			}
 		}
 	}
+```
+
+Thêm vào cuối file
+```
+/**
+ * theme_viewcat_list()
+ *
+ * @param mixed $array_files
+ * @param mixed $page
+ * @param mixed $cat_data
+ * @return
+ */
+function theme_viewcat_list( $array_files, $page = '', $cat_data = array() )
+{
+	global $global_config, $lang_module, $lang_global, $module_info, $module_name, $module_file, $my_head, $download_config;
+
+	$xtpl = new XTemplate( 'viewcat_list.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file . '/' );
+	$xtpl->assign( 'LANG', $lang_module );
+	$xtpl->assign( 'GLANG', $lang_global );
+	$xtpl->assign( 'CAT', $cat_data );
+
+	if( !empty( $array_files ) )
+	{
+		foreach( $array_files as $file )
+		{
+			$file['title0'] = nv_clean60( $file['title'], 30 );
+			$xtpl->assign( 'FILE', $file );
+			$xtpl->parse( 'main.loop' );
+		}
+	}
+
+	if( !empty( $cat_data ) )
+	{
+		$xtpl->parse( 'main.cat_data' );
+	}
+
+	if( !empty( $page ) )
+	{
+		$xtpl->assign( 'PAGE', $page );
+		$xtpl->parse( 'main.page' );
+	}
+
+	$xtpl->parse( 'main' );
+	return $xtpl->text( 'main' );
+}
 ```
