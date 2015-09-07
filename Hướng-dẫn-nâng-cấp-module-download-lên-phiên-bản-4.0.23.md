@@ -4,6 +4,8 @@
 ```
 INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('indexfile', 'viewcat_main_bottom');
 
+INSERT INTO `nukeviet_nukeviet4_download`.`nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('viewlist_type', 'list');
+
 ALTER TABLE `nv4_vi_download_categories` ADD `viewcat` VARCHAR( 100 ) NOT NULL DEFAULT 'viewcat_main_bottom' AFTER `groups_download` ;
 
 ALTER TABLE `nv4_vi_download_categories` ADD `numlink` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '3' AFTER `viewcat`;
@@ -13,7 +15,7 @@ ALTER TABLE `nv4_vi_download_categories` ADD `numlink` SMALLINT(4) UNSIGNED NOT 
 
 1, Xóa **themes/ten-theme/modules/download/main_page.tpl**
 
-2, Copy **themes/default/modules/download/viewcat_list.tpl** và **themes/default/modules/download/viewcat_main.tpl** vào giao diện của bạn, với đường dẫn tương ứng.
+2, Copy **themes/default/modules/download/viewcat_list.tpl**, **themes/default/modules/download/viewcat_main.tpl** và **themes/default/modules/download/viewcat_table.tpl** vào giao diện của bạn, với đường dẫn tương ứng.
 
 3, Mở **themes/ten-theme/modules/download/viewfile.tpl**
 
@@ -205,6 +207,44 @@ Thêm cuối file
 .viewcat_list .pagination{
 	margin-top: 0
 }
+
+/* div table */
+.divTable {
+	width: 100%;
+	display: table;
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+.divTable .divTitle {
+	display: table-caption;
+	text-align: center;
+	font-weight: bold;
+	font-size: larger;
+}
+.divTable .divHeading {
+	display: table-row;
+	font-weight: bold;
+	border-bottom-width: 2px;
+}
+.divTable .divHeading .Cell {
+	border-bottom-width: 2px;
+}
+.divTable .Row {
+	display: table-row;
+}
+.divTable .Row:nth-of-type(odd) {
+    background-color: #f9f9f9;
+}
+.divTable .Row:hover {
+	background-color: #f5f5f5;
+	cursor: default
+}
+.divTable .Cell {
+	display: table-cell;
+	border: 1px solid #ddd;
+	border-width: thin;
+	padding: 8px;
+}
 ```
 
 6, Mở **themes/ten-theme/js/download.js**
@@ -367,7 +407,9 @@ function theme_viewcat_list( $array_files, $page = '', $cat_data = array() )
 {
 	global $global_config, $lang_module, $lang_global, $module_info, $module_name, $module_file, $my_head, $download_config;
 
-	$xtpl = new XTemplate( 'viewcat_list.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file . '/' );
+	$viewcat = $download_config['viewlist_type'] == 'list' ? 'viewcat_list' : 'viewcat_table';
+
+	$xtpl = new XTemplate(  $viewcat. '.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file . '/' );
 	$xtpl->assign( 'LANG', $lang_module );
 	$xtpl->assign( 'GLANG', $lang_global );
 	$xtpl->assign( 'CAT', $cat_data );
