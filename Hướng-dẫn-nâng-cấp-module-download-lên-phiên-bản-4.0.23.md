@@ -4,7 +4,7 @@
 ```
 INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('indexfile', 'viewcat_main_bottom');
 
-INSERT INTO `nukeviet_nukeviet4_download`.`nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('viewlist_type', 'list');
+INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('viewlist_type', 'list');
 
 ALTER TABLE `nv4_vi_download_categories` ADD `viewcat` VARCHAR( 100 ) NOT NULL DEFAULT 'viewcat_main_bottom' AFTER `groups_download` ;
 
