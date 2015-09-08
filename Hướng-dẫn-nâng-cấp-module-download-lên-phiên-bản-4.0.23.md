@@ -15,7 +15,7 @@ ALTER TABLE `nv4_vi_download_categories` ADD `numlink` SMALLINT(4) UNSIGNED NOT 
 
 1, Xóa **themes/ten-theme/modules/download/main_page.tpl**
 
-2, Copy **themes/default/modules/download/viewcat_list.tpl**, **themes/default/modules/download/viewcat_main.tpl** và **themes/default/modules/download/viewcat_table.tpl** vào giao diện của bạn, với đường dẫn tương ứng.
+2, Copy **themes/default/modules/download/viewcat_list.tpl**, **themes/default/modules/download/viewcat_main.tpl** và **themes/default/modules/download/viewcat_table.tpl** vào giao diện của bạn, với đường dẫn tương ứng. Tìm và xóa file **themes/default/modules/download/viewcat_page.tpl**
 
 3, Mở **themes/ten-theme/modules/download/viewfile.tpl**
 
@@ -309,89 +309,7 @@ Thay bằng
 	$xtpl = new XTemplate( $viewcat . '.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file . '/' );
 ```
 
-Tìm
-```
-function theme_viewcat_download( $array, $download_config, $subs, $generate_page )
-```
-
-Thay bằng
-```
-function theme_viewcat_catmain( $viewcat, $array, $subs, $generate_page )
-```
-
-Trong hàm **theme_viewcat_catmain**, tìm
-```
-	global $global_config, $lang_module, $lang_global, $module_info, $module_name, $module_fil
-```
-
-Thay bằng
-```
-	global $global_config, $lang_module, $lang_global, $module_info, $module_name, $module_file, $download_config, $list_cats;
-```
-
-Trong hàm **theme_viewcat_catmain**, tìm
-```
-	#view cat
-	if( ! empty( $subs ) )
-	{
-		$i = 1;
-		foreach( $subs as $cat )
-		{
-			$cat['current'] = 'current-cat';
-			$xtpl->assign( 'listsubcat', $cat );
-			if( ! empty( $cat['posts'] ) )
-			{
-				//post in subcat
-				$items = $cat['posts'];
-				#parse the first items
-				$thefirstcat = current( $items );
-				$xtpl->assign( 'itemcat', $thefirstcat );
-				if( ! empty( $thefirstcat['imagesrc'] ) )
-				{
-					$xtpl->parse( 'main.listsubcat.itemcat.image' );
-				}
-				foreach( $items as $item )
-				{
-					if( $item['id'] != $thefirstcat['id'] )
-					{
-						$xtpl->assign( 'loop', $item );
-						$xtpl->parse( 'main.listsubcat.itemcat.related.loop' );
-					}
-				}
-				$xtpl->parse( 'main.listsubcat.itemcat.related' );
-				$xtpl->parse( 'main.listsubcat.itemcat' );
-				//post in subcat
-			}
-
-			$xtpl->parse( 'main.listsubcat' );
-			$i = 0;
-		}
-	}
-```
-
-Thay bằng
-```
-	// Hien thi chu de con
-	if( ! empty( $subs ) )
-	{
-		if( $viewcat == 'viewcat_main_bottom' )
-		{
-			$xtpl->assign( 'SUBCAT', theme_viewcat_main( $viewcat, $subs ) );
-			$xtpl->parse( 'main.viewcat_main' );
-		}
-		elseif( $viewcat == 'viewcat_list_new' )
-		{
-			foreach( $subs as $subcat )
-			{
-				if( !empty( $subcat['items'] ) )
-				{
-					$xtpl->assign( 'SUBCAT', theme_viewcat_list( $subcat['items'], '', $subcat ) );
-					$xtpl->parse( 'main.viewcat_list' );
-				}
-			}
-		}
-	}
-```
+Tìm và xóa hàm **theme_viewcat_download()**
 
 Thêm vào cuối file
 ```
