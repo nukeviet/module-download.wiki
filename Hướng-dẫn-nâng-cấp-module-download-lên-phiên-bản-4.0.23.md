@@ -17,7 +17,13 @@ ALTER TABLE `nv4_vi_download_categories` ADD `numlink` SMALLINT(4) UNSIGNED NOT 
 
 1, Xóa **themes/ten-theme/modules/download/main_page.tpl**
 
-2, Copy **themes/default/modules/download/viewcat_list.tpl**, **themes/default/modules/download/viewcat_main.tpl** và **themes/default/modules/download/viewcat_table.tpl** vào giao diện của bạn, với đường dẫn tương ứng. Tìm và xóa file **themes/default/modules/download/viewcat_page.tpl**
+2, Copy các file sau vào giao diện của bạn, với đường dẫn tương ứng.
+```
+themes/default/modules/download/viewcat_list.tpl
+themes/default/modules/download/viewcat_main.tpl
+themes/default/modules/download/viewcat_table.tpl
+```
+Tìm và xóa file **themes/default/modules/download/viewcat_page.tpl**
 
 3, Mở **themes/ten-theme/modules/download/viewfile.tpl**
 
