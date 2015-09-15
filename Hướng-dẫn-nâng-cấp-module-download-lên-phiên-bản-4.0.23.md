@@ -359,3 +359,138 @@ function theme_viewcat_list( $array_files, $page = '', $cat_data = array() )
 	return $xtpl->text( 'main' );
 }
 ```
+
+# Thêm hiển thị icon upload ở mỗi chủ đề
+
+## I. Cập nhật file thay đổi
+
+## II. Thay đổi giao diện
+
+1, Nếu tồn tại **themes/ten-theme/modules/download/theme.php**
+
+Trong hàm **theme_viewcat_main**, tìm
+
+```
+global $global_config,
+```
+Thêm vào sau
+```
+ $site_mods, 
+```
+
+Tìm
+```
+$xtpl->assign( 'catbox', $cat );
+```
+Thêm lên trên
+```
+if( $download_config['is_addfile_allow'] )
+{
+	$cat['uploadurl'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $site_mods[$module_name]['alias']['upload'] . '/' . $cat['catid'];
+}
+```
+Tìm
+```
+$xtpl->parse( 'main.catbox.subcatbox' );
+```
+Thêm lên trên
+```
+if( $download_config['is_addfile_allow'] )
+{
+	$xtpl->parse( 'main.catbox.subcatbox.is_addfile_allow' );
+}
+```
+
+Trong hàm **theme_viewcat_list**, tìm
+
+```
+global $global_config,
+```
+Thêm vào sau
+```
+ $site_mods, 
+```
+Tìm
+```
+$viewcat = $download_config['viewlist_type'] == 'list' ? 'viewcat_list' : 'viewcat_table';
+```
+Thêm bên dưới
+```
+if( $download_config['is_addfile_allow'] )
+{
+	$cat_data['uploadurl'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $site_mods[$module_name]['alias']['upload'] . '/' . $cat_data['id'];
+}
+```
+Tìm
+```
+if( !empty( $cat_data ) )
+{
+	$xtpl->parse( 'main.cat_data' );
+}
+```
+Thêm dưới
+```
+if( $download_config['is_addfile_allow'] )
+{
+	$xtpl->parse( 'main.is_addfile_allow' );
+}
+```
+
+2, Mở **themes/ten-theme/modules/download/viewcat_list.tpl**
+
+Tìm
+```
+<!-- BEGIN: cat_data -->
+<div class="panel-heading">{CAT.title} <span class="text-danger">({CAT.numfile} {LANG.file})</span></div>
+<!-- END: cat_data -->
+```
+
+Thay bằng
+```
+<div class="panel-heading">
+	<!-- BEGIN: cat_data -->
+	{CAT.title} <span class="text-danger">({CAT.numfile} {LANG.file})</span>
+	<!-- END: cat_data -->
+	<!-- BEGIN: is_addfile_allow -->
+	<small><strong class="pull-right"><a title="{LANG.upload_to}" href="{CAT.uploadurl}"><em class="fa fa-upload fa-lg">&nbsp;</em>{LANG.upload_to}</a></strong></small>
+	<!-- END: is_addfile_allow -->
+</div>
+```
+
+3, Mở **themes/ten-theme/modules/download/viewcat_main_bottom.tpl**
+
+Tìm
+```
+<!-- END: listsubcat -->
+```
+
+Thêm bên dưới
+```
+<!-- BEGIN: is_addfile_allow -->
+<em class="pull-right"><small><a title="{LANG.upload_to}" href="{catbox.uploadurl}"><em class="fa fa-upload fa-lg">&nbsp;</em>{LANG.upload_to}</a></small></em>
+<!-- END: is_addfile_allow -->
+<!-- BEGIN: more -->
+<em class="pull-right"><small><a title="{LANG.categories_viewall}" href="{MORE}"><em class="fa fa-search fa-lg">&nbsp;</em>{LANG.categories_viewall}&nbsp;&nbsp;&nbsp;</a></small></em>
+<!-- END: more -->
+```
+
+4, Mở **themes/ten-theme/modules/download/viewcat_table.tpl**
+
+Tìm
+```
+<!-- BEGIN: cat_data -->
+<strong class="show m-bottom">{CAT.title} <span class="text-danger">({CAT.numfile} {LANG.file})</span></strong>
+<!-- END: cat_data -->
+```
+
+Thay bằng
+```
+<div class="clearfix">
+	<!-- BEGIN: cat_data -->
+	<strong class="show m-bottom pull-left">{CAT.title} <span class="text-danger">({CAT.numfile} {LANG.file})</span></strong>
+	<!-- END: cat_data -->
+	<!-- BEGIN: is_addfile_allow -->
+	<small><strong class="pull-right"><a title="{LANG.upload_to}" href="{CAT.uploadurl}"><em class="fa fa-upload fa-lg">&nbsp;</em>{LANG.upload_to}</a></strong></small>
+	<!-- END: is_addfile_allow -->
+</div>
+```
