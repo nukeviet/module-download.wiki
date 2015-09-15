@@ -360,7 +360,7 @@ function theme_viewcat_list( $array_files, $page = '', $cat_data = array() )
 }
 ```
 
-# Thêm hiển thị icon upload ở mỗi chủ đề
+# Thêm hiển thị icon upload và tổng số tập tin ở mỗi chủ đề
 
 ## I. Cập nhật file thay đổi
 
@@ -461,6 +461,16 @@ Thay bằng
 
 Tìm
 ```
+<a title="{catbox.title}" href="{catbox.link}">{catbox.title}</a>
+```
+
+Thay bằng 
+```
+<a title="{catbox.title}" href="{catbox.link}">{catbox.title}</a> <span class="text-danger">({catbox.numfile} {LANG.file})</span>
+```
+
+Tìm
+```
 <!-- END: listsubcat -->
 ```
 
@@ -479,7 +489,7 @@ Thêm bên dưới
 Tìm
 ```
 <!-- BEGIN: cat_data -->
-<strong class="show m-bottom">{CAT.title} <span class="text-danger">({CAT.numfile} {LANG.file})</span></strong>
+<strong class="show m-bottom">{CAT.title}</strong>
 <!-- END: cat_data -->
 ```
 
