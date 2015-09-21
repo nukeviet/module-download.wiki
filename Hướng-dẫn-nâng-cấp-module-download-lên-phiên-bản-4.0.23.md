@@ -397,13 +397,13 @@ if( $download_config['is_addfile_allow'] )
 ```
 Tìm
 ```
-$xtpl->parse( 'main.catbox.subcatbox' );
+$xtpl->parse( 'main.catbox.itemcat' );
 ```
 Thêm lên trên
 ```
 if( $download_config['is_addfile_allow'] )
 {
-	$xtpl->parse( 'main.catbox.subcatbox.is_addfile_allow' );
+	$xtpl->parse( 'main.catbox.is_addfile_allow' );
 }
 ```
 
@@ -536,7 +536,7 @@ Thay bằng
 
 Tìm
 ```
-<!-- END: listsubcat -->
+<!-- END: subcatbox -->
 ```
 
 Thêm bên dưới
