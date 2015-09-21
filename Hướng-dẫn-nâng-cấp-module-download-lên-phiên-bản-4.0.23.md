@@ -569,3 +569,16 @@ Thay bằng
 	<!-- END: is_addfile_allow -->
 </div>
 ```
+
+# Câp nhật các thay đổi về cáu hình
+
+## Thay đổi CSDL
+```
+UPDATE `nv4_vi_download_config` SET `config_value` ='adobe,archives,audio,documents,flash,images,real,video' WHERE `config_name` = 'upload_filetype';
+
+DELETE FROM `nv4_vi_download_config` WHERE `config_name` = 'upload_dir';
+
+DELETE FROM `nv4_vi_download_config` WHERE `config_name` = 'temp_dir';
+
+UPDATE `nv4_vi_download_config` SET `config_value` = '0' WHERE `config_name` ='is_zip';
+```
