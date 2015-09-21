@@ -570,7 +570,7 @@ Thay bằng
 </div>
 ```
 
-# Câp nhật các thay đổi về cáu hình
+# Câp nhật các thay đổi về cấu hình
 
 ## Thay đổi CSDL
 ```
