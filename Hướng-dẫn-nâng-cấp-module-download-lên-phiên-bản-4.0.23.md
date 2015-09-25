@@ -329,7 +329,7 @@ Thêm vào cuối file
  * @param mixed $cat_data
  * @return
  */
-function theme_viewcat_list( $array_files, $page = '', $cat_data = array() )
+function theme_viewcat_list( $array_files, $page = '', $cat_data = array(), $subcat = true )
 {
 	global $global_config, $lang_module, $lang_global, $module_info, $module_name, $module_file, $my_head, $download_config;
 
@@ -350,7 +350,7 @@ function theme_viewcat_list( $array_files, $page = '', $cat_data = array() )
 		}
 	}
 
-	if( !empty( $cat_data ) )
+	if( !empty( $cat_data ) and $subcat )
 	{
 		$xtpl->parse( 'main.cat_data' );
 	}
