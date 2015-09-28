@@ -11,6 +11,8 @@ INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('pe
 ALTER TABLE `nv4_vi_download_categories` ADD `viewcat` VARCHAR( 100 ) NOT NULL DEFAULT 'viewcat_main_bottom' AFTER `groups_download` ;
 
 ALTER TABLE `nv4_vi_download_categories` ADD `numlink` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '3' AFTER `viewcat`;
+
+INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('tags_alias', '0';
 `````
 
 ## 3. Thay đổi giao diện
