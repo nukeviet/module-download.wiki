@@ -584,3 +584,150 @@ DELETE FROM `nv4_vi_download_config` WHERE `config_name` = 'temp_dir';
 
 UPDATE `nv4_vi_download_config` SET `config_value` = '0' WHERE `config_name` ='is_zip';
 ```
+
+# Sửa lỗi kiểm tra sai số ký tự captcha
+
+## Cập nhật file mới
+
+## Thay đổi giao diện
+
+1, Nếu tồn tại themes/ten-theme/modules/dơwnload/theme.php
+
+Tìm và xóa
+```
+	$my_head .= "<script type=\"text/javascript\" src=\"" . NV_BASE_SITEURL . NV_ASSETS_DIR . "/js/jquery/jquery.validate.min.js\"></script>\n";
+	$my_head .= "<script type=\"text/javascript\" src=\"" . NV_BASE_SITEURL . NV_ASSETS_DIR . "/js/language/jquery.validator-" . NV_LANG_INTERFACE . ".js\"></script>\n";
+	$my_head .= "<script type=\"text/javascript\">\n";
+	$my_head .= "$(document).ready(function(){
+    $('#uploadForm').validate({
+        rules: {
+        upload_title: {
+        required: true,
+        rangelength: [3, 255]
+    },
+    upload_author_name: {
+        rangelength: [3, 100]
+    },
+    upload_author_email: {
+        email: true
+    },
+    upload_author_url: {
+        url: true
+    },
+    upload_fileupload: {
+        accept: '" . implode( "|", $download_config['upload_filetype'] ) . "'
+    },
+    upload_filesize: {
+        number: true
+    },
+    upload_fileimage: {
+        accept: 'jpg|gif|png'
+    },
+    upload_introtext: {
+        maxlength: 500
+    },
+    upload_description: {
+        maxlength: 5000
+    },
+    upload_user_name: {
+        required: true,
+        rangelength: [3, 60]
+    },
+    upload_seccode: {
+        required: true,
+        minlength: 6
+    }
+    }
+    });
+    });";
+	$my_head .= " </script>\n";
+
+```
+
+Tìm
+```
+$xtpl->assign( 'DOWNLOAD', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name );
+```
+Thêm lên trên
+```
+	$xtpl->assign( 'NV_BASE_SITEURL', NV_BASE_SITEURL );
+	$xtpl->assign( 'NV_ASSETS_DIR', NV_ASSETS_DIR );
+	$xtpl->assign( 'NV_LANG_INTERFACE', NV_LANG_INTERFACE );
+```
+
+2, Mở file themes/ten-theme/modules/dơwnload/upload.tpl
+
+Tìm
+```
+<!-- BEGIN: main -->
+```
+Thêm bên dưới
+```
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/jquery/jquery.validate.min.js"></script>
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/language/jquery.validator-{NV_LANG_INTERFACE}.js"></script>
+```
+Tìm
+```
+role="form"
+```
+Thêm vào sau
+```
+ data-upload_filetype="{UPLOAD.upload_filetype}"
+```
+
+3, Mở file themes/ten-theme/js/download.js
+
+Thêm vào cuối
+```
+$(document).ready(function(){
+	$('#uploadForm').validate({
+	    rules: {
+	    	upload_title: {
+		    required: true,
+		    rangelength: [3, 255]
+		},
+		upload_author_name: {
+		    rangelength: [3, 100]
+		},
+
+		upload_author_email: {
+		    email: true
+		},
+
+		upload_author_url: {
+		    url: true
+		},
+
+		upload_fileupload: {
+		    accept: $(this).data('upload_filetype')
+		},
+
+		upload_filesize: {
+		    number: true
+		},
+
+		upload_fileimage: {
+		    accept: 'jpg|gif|png'
+		},
+
+		upload_introtext: {
+		    maxlength: 500
+		},
+
+		upload_description: {
+		    maxlength: 5000
+		},
+
+		upload_user_name: {
+		    required: true,
+		    rangelength: [3, 60]
+		},
+
+		upload_seccode: {
+		    required: true,
+		    minlength: $('#upload_seccode_iavim').attr('maxlength')
+		}
+	}
+	});
+});
+```
