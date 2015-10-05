@@ -8,11 +8,11 @@ INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('vi
 
 INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('per_page_home', '20'), ('per_page_child', '20');
 
-ALTER TABLE `nv4_vi_download_categories` ADD `viewcat` VARCHAR( 100 ) NOT NULL DEFAULT 'viewcat_main_bottom' AFTER `groups_download` ;
+ALTER TABLE `nv4_vi_download_categories` ADD `viewcat` VARCHAR( 100 ) NOT NULL DEFAULT 'viewcat_main_bottom' AFTER `groups_download`) ;
 
-ALTER TABLE `nv4_vi_download_categories` ADD `numlink` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '3' AFTER `viewcat`;
+ALTER TABLE `nv4_vi_download_categories` ADD `numlink` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '3' AFTER `viewcat`);
 
-INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('tags_alias', '0';
+INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('tags_alias', '0');
 `````
 
 ## 3. Thay đổi giao diện
