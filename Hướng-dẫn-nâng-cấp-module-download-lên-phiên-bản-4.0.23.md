@@ -643,7 +643,6 @@ Tìm và xóa
 	$my_head .= " </script>\n";
 
 ```
-
 Tìm
 ```
 $xtpl->assign( 'DOWNLOAD', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name );
@@ -653,6 +652,30 @@ Thêm lên trên
 	$xtpl->assign( 'NV_BASE_SITEURL', NV_BASE_SITEURL );
 	$xtpl->assign( 'NV_ASSETS_DIR', NV_ASSETS_DIR );
 	$xtpl->assign( 'NV_LANG_INTERFACE', NV_LANG_INTERFACE );
+```
+Tìm
+```
+	if( !empty( $cat_data ) )
+	{
+		if( $download_config['is_addfile_allow'] )
+		{
+			$cat_data['uploadurl'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $site_mods[$module_name]['alias']['upload'] . '/' . $cat_data['id'];
+		}
+	}
+```
+Thay bằng
+```
+
+	if( $download_config['is_addfile_allow'] )
+	{
+		if( !empty( $cat_data ) )
+		{
+			$cat_data['uploadurl'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $site_mods[$module_name]['alias']['upload'] . '/' . $cat_data['id'];
+		}
+		else
+		{
+			$cat_data['uploadurl'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $site_mods[$module_name]['alias']['upload'];
+		}
 ```
 
 2, Mở file themes/ten-theme/modules/dơwnload/upload.tpl
