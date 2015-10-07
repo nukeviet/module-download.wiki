@@ -832,3 +832,114 @@ Thay bằng
 		}
 	}
 ```
+
+# Cập nhật trang tìm kiếm
+
+## Cập nhật file thay đổi
+
+## Cập nhật giao diện
+
+1, Mở **themes/ten-theme/modules/download/block_search.tpl**
+
+Tìm
+```
+<form action="{FORMACTION}" method="post">
+```
+Thay bằng
+```
+<form action="{BASE_URL_SITE}index.php" method="get">
+	<input type="hidden" name="{NV_LANG_VARIABLE}" value="{NV_LANG_DATA}" />
+	<input type="hidden" name="{NV_NAME_VARIABLE}" value="{MODULE_NAME}" />
+	<input type="hidden" name="{NV_OP_VARIABLE}" value="{OP_NAME}" />
+```
+Tìm
+```
+value=""
+```
+Thay bằng
+```
+value="0"
+```
+Tìm và xóa
+```
+name="submit"
+```
+
+2, Tạo file **themes/ten-theme/modules/download/search.tpl** với nội dung
+```
+<!-- BEGIN: main -->
+
+<!-- BEGIN: is_search -->
+	<!-- BEGIN: data -->
+	<div class="alert alert-info text-center">
+		{LANG.search_result_count}
+	</div>
+	{SEARCH}
+	<!-- END: data -->
+
+	<!-- BEGIN: empty -->
+	<div class="alert alert-info text-center">{LANG.search_noresult}</div>
+	<!-- END: empty -->
+<!-- END: is_search -->
+
+<!-- BEGIN: not_search -->
+	<div class="alert alert-info text-center">{LANG.search_input}</div>
+<!-- END: not_search -->
+
+<!-- END: main -->
+```
+
+3, Nếu tồn tại **themes/ten-theme/modules/download/theme.php**
+
+Tìm
+```
+function theme_viewcat_list( $array_files, $page = '', $cat_data = array(), $subcat = true )
+```
+Thay bằng
+```
+function theme_viewcat_list( $array_files, $page = '', $cat_data = array(), $subcat = true, $upload = true )
+```
+Tìm trong hàm **theme_viewcat_list**
+```
+if( $download_config['is_addfile_allow'] )
+```
+Thay bằng
+```
+if( $download_config['is_addfile_allow'] and $upload )
+```
+Thêm vào cuối file
+```
+/**
+ * theme_search()
+ *
+ * @param mixed $array
+ * @param mixed $generate_page
+ * @param mixed $is_search
+ * @return
+ */
+function theme_search( $array, $generate_page, $is_search )
+{
+	global $module_info, $module_name, $module_file, $lang_module, $lang_global;
+	$xtpl = new XTemplate( 'search.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file . '/' );
+	$xtpl->assign( 'LANG', $lang_module );
+	if( $is_search )
+	{
+		if( !empty( $array ) )
+		{
+			$xtpl->assign( 'SEARCH', theme_viewcat_list( $array, $generate_page, array(), false, false ) );
+			$xtpl->parse( 'main.is_search.data' );
+		}
+		else
+		{
+			$xtpl->parse( 'main.is_search.empty' );
+		}
+		$xtpl->parse( 'main.is_search' );
+	}
+	else
+	{
+		$xtpl->parse( 'main.not_search' );
+	}
+	$xtpl->parse( 'main' );
+	return $xtpl->text( 'main' );
+}
+```
