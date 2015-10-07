@@ -758,3 +758,77 @@ $(document).ready(function(){
 	}
 });
 ```
+
+# Cập nhật quản lý chủ đề
+
+## Cập nhật các file thay đổi
+
+## Thay đổi CSDL
+```
+ALTER TABLE `nv4_vi_download_categories` ADD `numsubcat` SMALLINT(5) UNSIGNED NOT NULL DEFAULT '0' AFTER `groups_download`, ADD `subcatid`VARCHAR(255) NOT NULL DEFAULT '' AFTER `numsubcat`;
+
+ALTER TABLE `nv4_vi_download_categories` ADD `sort` SMALLINT(5) UNSIGNED NOT NULL DEFAULT '0' AFTER `numlink`, ADD `lev` SMALLINT(5)UNSIGNED NOT NULL DEFAULT '0' AFTER `sort`;
+```
+Sau khi thực thi các câu lệnh SQL bên trên, vào khu vực quản lý chủ đề (module dơwnload), sửa một chủ đề bất kỳ và lưu lại để cập nhật lại CSDL.
+
+## Thay đổi giao diện
+
+1, Mở **themes/ten-theme/modules/download/upload.tpl**
+
+Tìm
+```
+<!-- BEGIN: main -->
+```
+Thêm xuống dưới
+```
+<link rel="stylesheet" href="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/select2/select2.min.css">
+<script type="text/javascript" src="{NV_BASE_SITEURL}{NV_ASSETS_DIR}/js/select2/select2.min.js"></script>
+```
+Tìm
+```
+var uploadForm = true;
+```
+Thêm dưới
+```
+$('#upload_catid').select2();
+```
+Tìm
+```
+{LISTCATS.name}
+```
+Thay bằng
+```
+{LISTCATS.space}{LISTCATS.title}
+```
+
+2, Nếu tồn tại **themes/ten-theme/modules/download/theme.php**
+
+Tìm trong hàm **theme_upload**
+```
+	foreach( $list_cats as $cat )
+	{
+		$cat['selected'] = $array['catid'] == $cat['id'] ? " selected=\"selected\"" : "";
+		$xtpl->assign( 'LISTCATS', $cat );
+		$xtpl->parse( 'main.catid' );
+	}
+```
+Thay bằng
+```
+	if( !empty( $list_cats ) )
+	{
+		foreach( $list_cats as $catid => $value )
+		{
+			$value['space'] = '';
+			if( $value['lev'] > 0 )
+			{
+				for( $i = 1; $i <= $value['lev']; $i++ )
+				{
+					$value['space'] .= '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+				}
+			}
+			$value['selected'] = $catid == $array['catid'] ? ' selected="selected"' : '';
+			$xtpl->assign( 'LISTCATS', $value );
+			$xtpl->parse( 'main.catid' );
+		}
+	}
+```
