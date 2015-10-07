@@ -943,3 +943,63 @@ function theme_search( $array, $generate_page, $is_search )
 	return $xtpl->text( 'main' );
 }
 ```
+
+# Cập nhật đuờng dẫn upload file (Nếu quản trị thì dẫn vào ACP)
+
+## Cập nhật file thay đổi
+
+## Thay đổi giao diện
+
+1, Nếu tôn tại **themes/admin_default/modules/download/theme.php**
+
+Tìm trong hàm **theme_viewcat_main**
+```
+if( $download_config['is_addfile_allow'] )
+```
+Thay bằng
+```
+if( defined( 'NV_IS_ADMIN' ) or $download_config['is_addfile_allow'] )
+```
+Tìm trong hàm **theme_viewcat_main**
+```
+$cat['uploadurl'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $site_mods[$module_name]['alias']['upload'] . '/' . $cat['catid'];
+```
+Thay bằng
+```
+				if( defined( 'NV_IS_ADMIN' ) )
+				{
+					$cat['uploadurl'] = NV_BASE_ADMINURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=add&amp;catid=' . $cat['catid'];
+				}
+				else
+				{
+					$cat['uploadurl'] = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=' . $site_mods[$module_name]['alias']['upload'] . '/' . $cat['catid'];
+				}
+```
+Tìm trong hàm **theme_viewcat_list**
+```
+if( $download_config['is_addfile_allow'] )
+```
+Thay bằng
+```
+if( defined( 'NV_IS_ADMIN' ) or ( $download_config['is_addfile_allow'] and $upload ) )
+```
+Tìm trong hàm **theme_viewcat_list**
+```
+if( !empty( $cat_data ) )
+```
+Thay bằng
+```
+		if( defined( 'NV_IS_ADMIN' ) )
+		{
+			$cat_data['uploadurl'] = NV_BASE_ADMINURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&amp;' . NV_NAME_VARIABLE . '=' . $module_name . '&amp;' . NV_OP_VARIABLE . '=add&amp;catid=' . $cat_data['id'];
+		}
+		elseif( !empty( $cat_data ) )
+```
+Tìm trong hàm **theme_viewcat_list**
+```
+if( $download_config['is_addfile_allow'] and $upload )
+```
+Thay bằng 
+```
+if( defined( 'NV_IS_ADMIN' ) or ( $download_config['is_addfile_allow'] and $upload ) )
+```
