@@ -1001,5 +1001,5 @@ if( $download_config['is_addfile_allow'] and $upload )
 ```
 Thay bằng 
 ```
-if( defined( 'NV_IS_ADMIN' ) or ( $download_config['is_addfile_allow'] and $upload ) )
+if( ( defined( 'NV_IS_ADMIN' ) or $download_config['is_addfile_allow'] ) and $upload )
 ```
