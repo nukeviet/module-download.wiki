@@ -12,3 +12,8 @@ INSERT INTO `nv4_vi_download_config` VALUES
         ('structure_upload', 'Ym'),
         ('scorm_handle_mode', '0')
 ```
+
+### Thêm phần file Scorm
+```sql
+ALTER TABLE  `nv4_vi_download` ADD  `scormpath` TEXT NOT NULL AFTER  `linkdirect` ;
+```
