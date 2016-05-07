@@ -27,4 +27,5 @@ CREATE TABLE IF NOT EXISTS nv4_vi_download_files (
     PRIMARY KEY (file_id),
     KEY download_id (download_id),
     KEY server_id (server_id)
-)ENGINE=MyISAM```
+)ENGINE=MyISAM
+```
