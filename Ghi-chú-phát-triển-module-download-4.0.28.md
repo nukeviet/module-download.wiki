@@ -29,3 +29,6 @@ CREATE TABLE IF NOT EXISTS nv4_vi_download_files (
     KEY server_id (server_id)
 )ENGINE=MyISAM
 ```
+```sql
+ALTER TABLE  `nv4_vi_download` DROP  `fileupload` ;
+```
