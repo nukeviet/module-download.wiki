@@ -14,6 +14,7 @@ INSERT INTO `nv4_vi_download_config` VALUES
 ```
 
 ### Tách phần fileupload ra để quản lý
+Thêm bảng mới
 ```sql
 CREATE TABLE IF NOT EXISTS nv4_vi_download_files (
     file_id int(11) unsigned NOT NULL AUTO_INCREMENT,
@@ -29,6 +30,12 @@ CREATE TABLE IF NOT EXISTS nv4_vi_download_files (
     KEY server_id (server_id)
 )ENGINE=MyISAM
 ```
+Bỏ fileupload
 ```sql
 ALTER TABLE  `nv4_vi_download` DROP  `fileupload` ;
+```
+Các trường để thống kê
+```sql
+ALTER TABLE  `nv4_vi_download` ADD  `num_fileupload` SMALLINT( 4 ) UNSIGNED NOT NULL DEFAULT  '0' AFTER  `copyright` ,
+ADD  `num_linkdirect` SMALLINT( 4 ) UNSIGNED NOT NULL DEFAULT  '0' AFTER  `num_fileupload` ;
 ```
