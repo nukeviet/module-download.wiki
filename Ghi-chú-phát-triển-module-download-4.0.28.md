@@ -13,7 +13,18 @@ INSERT INTO `nv4_vi_download_config` VALUES
         ('scorm_handle_mode', '0')
 ```
 
-### Thêm phần file Scorm
+### Tách phần fileupload ra để quản lý
 ```sql
-ALTER TABLE  `nv4_vi_download` ADD  `scormpath` TEXT NOT NULL AFTER  `linkdirect` ;
-```
+CREATE TABLE IF NOT EXISTS nv4_vi_download_files (
+    file_id int(11) unsigned NOT NULL AUTO_INCREMENT,
+    download_id mediumint(8) unsigned NOT NULL DEFAULT '0' COMMENT 'ID file download',
+    server_id smallint(5) unsigned NOT NULL DEFAULT '0' COMMENT 'ID fileserver hoặc 0 nếu là local',
+    file_path varchar(255) NOT NULL DEFAULT '',
+    scorm_path varchar(255) NOT NULL DEFAULT '',
+    filesize int(11) NOT NULL DEFAULT '0',
+    weight smallint(4) unsigned NOT NULL DEFAULT '0',
+    status tinyint(1) unsigned NOT NULL DEFAULT '0',
+    PRIMARY KEY (file_id),
+    KEY download_id (download_id),
+    KEY server_id (server_id)
+)ENGINE=MyISAM```
