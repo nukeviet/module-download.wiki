@@ -10,7 +10,8 @@ ALTER TABLE  `nv4_vi_download` ADD  `groups_onlineview` VARCHAR( 255 ) NOT NULL 
 INSERT INTO `nv4_vi_download_config` VALUES
         ('delfile_mode', '0'),
         ('structure_upload', 'Ym'),
-        ('scorm_handle_mode', '0')
+        ('scorm_handle_mode', '0'),
+        ('fileserver', 0)
 ```
 
 ### Tách phần fileupload ra để quản lý
