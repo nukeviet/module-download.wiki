@@ -40,3 +40,17 @@ Các trường để thống kê
 ALTER TABLE  `nv4_vi_download` ADD  `num_fileupload` SMALLINT( 4 ) UNSIGNED NOT NULL DEFAULT  '0' AFTER  `copyright` ,
 ADD  `num_linkdirect` SMALLINT( 4 ) UNSIGNED NOT NULL DEFAULT  '0' AFTER  `num_fileupload` ;
 ```
+
+### Thêm phần upload server
+```sql
+CREATE TABLE nv4_vi_download_server (
+    server_id smallint(5) unsigned NOT NULL AUTO_INCREMENT,
+    server_name varchar(250) NOT NULL DEFAULT '',
+    upload_url varchar(255) NOT NULL DEFAULT '',
+    access_key varchar(255) NOT NULL DEFAULT '',
+    secret_key varchar(255) NOT NULL DEFAULT '',
+    status tinyint(1) unsigned NOT NULL DEFAULT '0',
+    UNIQUE KEY server_name (server_name),
+    PRIMARY KEY (server_id)
+)ENGINE=MyISAM
+```
