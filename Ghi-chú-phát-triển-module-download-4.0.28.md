@@ -19,7 +19,7 @@ Thêm bảng mới
 ```sql
 CREATE TABLE IF NOT EXISTS nv4_vi_download_files (
     file_id int(11) unsigned NOT NULL AUTO_INCREMENT,
-    download_id mediumint(8) unsigned NOT NULL DEFAULT '0' COMMENT 'ID file download',
+    download_id int(11) unsigned NOT NULL DEFAULT '0' COMMENT 'ID file download',
     server_id smallint(5) unsigned NOT NULL DEFAULT '0' COMMENT 'ID fileserver hoặc 0 nếu là local',
     file_path varchar(255) NOT NULL DEFAULT '',
     scorm_path varchar(255) NOT NULL DEFAULT '',
