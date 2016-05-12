@@ -54,3 +54,11 @@ CREATE TABLE nv4_vi_download_server (
     PRIMARY KEY (server_id)
 )ENGINE=MyISAM
 ```
+
+### Mở rộng bảng để hỗ trợ CSDL lớn
+```sql
+ALTER TABLE `nv4_vi_download` CHANGE `id` `id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT;
+ALTER TABLE `nv4_vi_download_report` CHANGE `fid` `fid` INT(11) UNSIGNED NOT NULL DEFAULT '0';
+ALTER TABLE `nv4_vi_download_tags` CHANGE `did` `did` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT;
+ALTER TABLE `nv4_vi_download_tags_id` CHANGE `did` `did` INT(11) UNSIGNED NOT NULL DEFAULT '0';
+```
