@@ -62,7 +62,7 @@ ALTER TABLE `nv4_vi_download_report` CHANGE `fid` `fid` INT(11) UNSIGNED NOT NUL
 ALTER TABLE `nv4_vi_download_tags` CHANGE `did` `did` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT;
 ALTER TABLE `nv4_vi_download_tags_id` CHANGE `did` `did` INT(11) UNSIGNED NOT NULL DEFAULT '0';
 ```
-Đánh index 
+Đánh index (Câu lệnh này chạy rất lâu nếu CSDL lớn)
 ```sql
 ALTER TABLE `nv4_vi_download` ADD INDEX `title` (`title`), ADD INDEX status (status), ADD INDEX uploadtime (uploadtime), ADD INDEX updatetime (updatetime)
 ```
