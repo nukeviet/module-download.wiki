@@ -66,3 +66,31 @@ ALTER TABLE `nv4_vi_download_tags_id` CHANGE `did` `did` INT(11) UNSIGNED NOT NU
 ```sql
 ALTER TABLE `nv4_vi_download` ADD INDEX `title` (`title`), ADD INDEX status (status), ADD INDEX uploadtime (uploadtime), ADD INDEX updatetime (updatetime)
 ```
+
+## Tách bảng download detail
+```sql
+CREATE TABLE IF NOT EXISTS nv4_vi_download_detail (
+    id int(11) unsigned NOT NULL,
+    description mediumtext NOT NULL,
+    linkdirect text NOT NULL,
+    groups_comment varchar(255) NOT NULL,
+    groups_view varchar(255) NOT NULL,
+    groups_onlineview varchar(255) NOT NULL,
+    groups_download varchar(255) NOT NULL,
+    rating_detail varchar(255) NOT NULL,
+    PRIMARY KEY (id)
+)ENGINE=MyISAM
+```
+
+Xóa các trường ở bảng rows
+
+```sql
+ALTER TABLE `nv4_vi_download`
+  DROP `description`,
+  DROP `linkdirect`,
+  DROP `groups_comment`,
+  DROP `groups_view`,
+  DROP `groups_onlineview`,
+  DROP `groups_download`,
+  DROP `rating_detail`;
+```
