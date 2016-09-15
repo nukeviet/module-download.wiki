@@ -30,3 +30,12 @@ Hoặc tương đương thêm vào sau
     </div>
     <!-- END: addthis -->
 ```
+
+# Thêm chức năng xử lý phần xem trực tuyến
+
+```sql
+INSERT INTO `nv4_vi_download_config` (`config_name`, `config_value`) VALUES ('pdf_handler', 'filetmp');
+```
+Hai giá trị: 
+- filetmp 
+- base64
