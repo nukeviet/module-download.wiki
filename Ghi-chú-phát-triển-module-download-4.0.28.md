@@ -94,3 +94,15 @@ ALTER TABLE `nv4_vi_download`
   DROP `groups_download`,
   DROP `rating_detail`;
 ```
+
+### Để cập nhật các site đang có dữ liệu dùng các câu lệnh sau
+
+```sql
+INSERT INTO `nv4_vi_download_files` (`download_id`, `file_path`, `filesize`, `weight`, `status`)
+SELECT `id`, `fileupload`, `filesize`, 1, 1 FROM `nv4_vi_download` 
+WHERE `fileupload`!='';
+
+INSERT INTO `nv4_vi_download_detail` (`id`, `description`, `linkdirect`, `groups_comment`, `groups_view`, `groups_onlineview`, `groups_download`, `rating_detail`)
+SELECT `id`, `description`, `linkdirect`, `groups_comment`, `groups_view`, `groups_onlineview`, `groups_download`, `rating_detail`
+FROM `nv4_vi_download`;
+```
